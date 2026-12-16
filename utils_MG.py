@@ -65,23 +65,3 @@ def _csv_ints(s):
 def _csv_floats(s):
     return [float(x) for x in s.split(",") if x.strip()]
 
-
-
-def login():
-  PASSWORD_FILE = Path.home() / '.p.gpg'#".afs_password"
-  USR_FILE = Path.home() / '.usr.gpg'
-  
-  NTFY_TOPIC = "afs_auth_prol"
-  NTFY_URL = f"https://ntfy.sh/{NTFY_TOPIC}"
-
-  if wait_for_afs_token(PASSWORD_FILE):
-
-    print("AFS token found. Proceeding with simulation...")
-
-    # run_simulation()
-  
-  else:
-  
-    print("AFS token not found. Exiting.")
-    raise SystemExit(1)
-
