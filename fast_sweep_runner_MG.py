@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 import time
-from utils import login,_csv_ints,_csv_floats,get_parser
+from utils import _csv_ints,_csv_floats,get_parser
 
 from pathlib import Path
 
@@ -176,7 +176,6 @@ def main(argv=None):
 
 if __name__ == "__main__":
     
-    login()
     if '--dry-run' not in sys.argv:
       print('Sweep run')
       main()
