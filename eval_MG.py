@@ -2,7 +2,7 @@ import os
 import argparse
 import numpy as np
 from pathlib import Path
-from utils import get_parser,_csv_ints, login
+from utils import get_parser,_csv_ints
 
 
 def main(argv=None):
@@ -10,7 +10,6 @@ def main(argv=None):
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpus
     os.environ["XLA_PYTHON_CLIENT_PREALLOCATE"] = "false"
     if args.eval:
-        login()
         args.widths = _csv_ints(args.widths)
         args.depths = _csv_ints(args.depths)
         args.priors = _csv_ints(args.priors)
